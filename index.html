@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>สรุปเนื้อหาและข้อสอบจำลอง ม.1 (ปลายภาคเรียนที่ 2/68)</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #F5A623;
+            --bg-color: #F8F9FA;
+            --text-color: #333333;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 1.1em;
+            color: #EBF5FF;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            background-color: #E9ECEF;
+            border-bottom: 2px solid var(--primary-color);
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #555;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 150px;
+        }
+
+        .tab-button:hover {
+            background-color: #DDE2E6;
+        }
+
+        .tab-button.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #EEE;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 25px;
+            background-color: #eaf3fc;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .info-box {
+            background-color: #F1F8FF;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border: 1px solid #cce5ff;
+        }
+
+        .passage-box {
+            background-color: #FFF9E6;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #FDEFB2;
+            color: #4A4A4A;
+        }
+
+        /* Responsive Table Container */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            min-width: 400px; /* ป้องกันตารางบีบจนอ่านไม่ออก */
+        }
+
+        th, td {
+            border: 1px solid #DDD;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .highlight {
+            color: #D0021B;
+            font-weight: bold;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background-color: #FFF;
+            padding: 20px;
+            border: 1px solid #EEE;
+            border-radius: 8px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .question p.q-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 0;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 12px 8px; /* เพิ่มพื้นที่ให้กดง่ายขึ้นบนมือถือ */
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .options label:hover {
+            background-color: #EBF5FF;
+            border-color: #B8DAFF;
+        }
+
+        .options input[disabled] + span {
+            color: #888;
+        }
+
+        .btn-check {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            width: 100%; /* ให้ปุ่มกว้างเต็มจอในมือถือ */
+            max-width: 200px; /* แต่ไม่กว้างเกินไปในจอใหญ่ */
+        }
+
+        .btn-check:hover {
+            background-color: #E09600;
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .answer-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .feedback-correct {
+            background-color: #D4EDDA;
+            border: 1px solid #C3E6CB;
+            color: #155724;
+        }
+
+        .feedback-incorrect {
+            background-color: #F8D7DA;
+            border: 1px solid #F5C6CB;
+            color: #721C24;
+        }
+
+        .img-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        /* ================= MEDIA QUERIES (สำหรับมือถือและไอแพด) ================= */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px; /* ลดขอบจอลงให้มีพื้นที่อ่านมากขึ้น */
+            }
+            .header h1 {
+                font-size: 1.5em;
+            }
+            .header p {
+                font-size: 1em;
+            }
+            .tab-button {
+                flex: 1 1 45%; /* ให้เมนูแบ่งเป็น 2 แถว แถวละ 2 ปุ่ม */
+                padding: 12px;
+                font-size: 1em;
+                text-align: center;
+            }
+            .tab-content {
+                padding: 15px; /* ลด padding ด้านในเนื้อหา */
+            }
+            .quiz-container {
+                padding: 10px;
+            }
+            .question {
+                padding: 15px;
+            }
+            .btn-check {
+                max-width: 100%; /* ปุ่มขยายเต็มความกว้างเพื่อง่ายต่อการกด */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📚 คู่มือทบทวนและข้อสอบจำลอง ปลายภาคเรียนที่ 2/68</h1>
+        <p>วิชาภาษาอังกฤษพื้นฐาน ชั้นมัธยมศึกษาปีที่ 1 | โรงเรียนเขาฉกรรจ์วิทยาคม</p>
+	<p>ครูผู้สอน คุณครูศรุตา  จันทเกตุ</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab('unit3')">Unit 3: My Home</button>
+        <button class="tab-button" onclick="openTab('unit4')">Unit 4: Strong Ties</button>
+        <button class="tab-button" onclick="openTab('reading')">📖 Reading</button>
+        <button class="tab-button" onclick="openTab('mockExam')">📝 ฝึกทำข้อสอบ</button>
+    </div>
+
+    <div id="unit3" class="tab-content active">
+        <h2>🏠 Unit 3: My home, my castle</h2>
+        
+        <h3>1. Types of Houses (ประเภทของบ้าน)</h3>
+        <div class="info-box">
+            <div class="img-container">
+                
+            </div>
+            <ul>
+                <li><b>Detached house:</b> บ้านเดี่ยว (บ้านที่ไม่มีกำแพงติดกับบ้านหลังอื่นเลย มีพื้นที่รอบบ้าน)</li>
+                <li><b>Semi-detached house:</b> บ้านแฝด (มีกำแพงบ้านติดกัน 1 ด้าน)</li>
+                <li><b>Terraced house:</b> บ้านแถว หรือทาวน์เฮาส์ (บ้านที่ติดกันเป็นแนวยาวหลายๆ หลัง มักอยู่ในเมือง)</li>
+                <li><b>Cottage:</b> กระท่อมหรือบ้านหลังเล็กๆ ในชนบท มักมีสวนดอกไม้สวยงาม</li>
+                <li><b>Block of flats:</b> ตึกอพาร์ทเมนท์ (ที่อยู่อาศัยที่แบ่งเป็นชั้นๆ และแบ่งเป็นห้องๆ)</li>
+            </ul>
+        </div>
+
+        <h3>2. Vocabulary: Furniture and Appliances (เฟอร์นิเจอร์และเครื่องใช้)</h3>
+        <div class="info-box">
+            <p><b>Bedroom (ห้องนอน):</b> bed (เตียง), wardrobe (ตู้เสื้อผ้า), pillow (หมอน), blanket (ผ้าห่ม), lamp (โคมไฟ), desk (โต๊ะทำงาน)</p>
+            <p><b>Living room (ห้องนั่งเล่น):</b> sofa (โซฟา), armchair (เก้าอี้นวม), coffee table (โต๊ะกระจกเตี้ย), carpet (พรม), paintings (ภาพวาด), cushion (หมอนอิง)</p>
+            <p><b>Kitchen (ห้องครัว):</b> fridge (ตู้เย็น), cooker (เตาทำอาหาร), sink (อ่างล้างจาน), cupboard (ตู้เก็บของ), table (โต๊ะ), chairs (เก้าอี้)</p>
+            <p><b>Bathroom (ห้องน้ำ):</b> washbasin (อ่างล้างหน้า), toilet (โถส้วม), bath (อ่างอาบน้ำ), mirror (กระจก), towel (ผ้าเช็ดตัว), mat (พรมเช็ดเท้า)</p>
+        </div>
+
+        <h3>3. Grammar: There is / There are (แปลว่า "มี")</h3>
+        <div class="table-responsive">
+            <table>
+                <tr>
+                    <th>รูปแบบ</th>
+                    <th>There is (นามเอกพจน์/นับไม่ได้)</th>
+                    <th>There are (นามพหูพจน์ ที่เติม s/es)</th>
+                </tr>
+                <tr>
+                    <td><b>บอกเล่า (+)</b></td>
+                    <td><span class="highlight">There is</span> a house. (มีบ้าน 1 หลัง)<br><span class="highlight">There is</span> some water. (มีน้ำนิดหน่อย)</td>
+                    <td><span class="highlight">There are</span> some houses. (มีบ้านหลายหลัง)</td>
+                </tr>
+                <tr>
+                    <td><b>ปฏิเสธ (-)</b></td>
+                    <td><span class="highlight">There isn't</span> a house.<br><span class="highlight">There isn't</span> any milk. (ไม่มีนมเลย)</td>
+                    <td><span class="highlight">There aren't</span> any houses.</td>
+                </tr>
+                <tr>
+                    <td><b>คำถาม (?)</b></td>
+                    <td><span class="highlight">Is there</span> a house?</td>
+                    <td><span class="highlight">Are there</span> any houses?</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>4. Grammar: a / an / some / any</h3>
+        <div class="info-box">
+            <ul>
+                <li><b>a / an (หนึ่งเดียว):</b> ใช้กับนามนับได้ <span class="highlight">เอกพจน์</span> ทั่วไป 
+                    <br><i>ตัวอย่าง:</i> I have <b>an</b> apple and <b>a</b> book.</li>
+                <li><b>some (มีบ้างแต่ไม่ระบุจำนวน):</b> ใช้กับประโยค <span class="highlight">บอกเล่า</span> นำหน้านามพหูพจน์หรือนามนับไม่ได้
+                    <br><i>ตัวอย่าง:</i> There are <b>some</b> chairs in the room. / I need <b>some</b> flour.
+                    <br><span style="color:#D0021B; font-size:0.9em;">*ข้อยกเว้น: ใช้ some ในประโยคคำถามเชิงขอร้องหรือเสนอให้ เช่น Would you like some tea?</span></li>
+                <li><b>any (เลย / บ้างไหม):</b> ใช้กับประโยค <span class="highlight">ปฏิเสธ</span> และ <span class="highlight">คำถาม</span> 
+                    <br><i>ตัวอย่าง:</i> I don't have <b>any</b> strawberries. / Are there <b>any</b> books on the table?</li>
+            </ul>
+        </div>
+        
+        <h3>5. Prepositions of Place (คำบุพบทบอกตำแหน่ง)</h3>
+        <div class="info-box">
+            <div class="img-container">
+                
+            </div>
+            <p>ใช้เพื่อบอกว่าสิ่งของอยู่ตรงไหน:</p>
+            <ul>
+                <li><b>in</b> = ใน (The milk is <b>in</b> the fridge.)</li>
+                <li><b>on</b> = บน (The books are <b>on</b> the table.)</li>
+                <li><b>under</b> = ใต้ (The cat is <b>under</b> the bed.)</li>
+                <li><b>behind</b> = ข้างหลัง (The poster is <b>behind</b> my bed.)</li>
+                <li><b>next to</b> = ถัดจาก / ข้างๆ (The lamp is <b>next to</b> the desk.)</li>
+                <li><b>between</b> = ระหว่าง (The bed is <b>between</b> the desk and the wardrobe.)</li>
+                <li><b>in front of</b> = ข้างหน้า (The sofa is <b>in front of</b> the TV.)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="unit4" class="tab-content">
+        <h2>🧬 Unit 4: Strong ties</h2>
+
+        <h3>1. Vocabulary: Appearance and Personality (ลักษณะและนิสัย)</h3>
+        <div class="info-box">
+            <p><b>รูปร่างหน้าตา:</b> tall (สูง), short (เตี้ย), slim (ผอมบาง), plump (ท้วม), fair hair (ผมสีอ่อน)</p>
+            <p><b>นิสัยใจคอ:</b> clever (ฉลาด), naughty (ซุกซน), noisy (เสียงดัง), quiet (เงียบขรึม), friendly (เป็นมิตร), patient (ใจเย็น/อดทน), kind (ใจดี), funny (ตลก)</p>
+        </div>
+
+        <h3>2. Grammar: Present Simple Tense</h3>
+        <div class="info-box">
+            <p><b>การใช้งาน:</b> ใช้พูดถึงความจริงทั่วไป (Facts) และกิจวัตรประจำวันที่ทำสม่ำเสมอ (Routines)</p>
+            <p><b>ประโยคบอกเล่า (+):</b> กฎเหล็กคือดูที่ "ประธาน"</p>
+            <ul>
+                <li><span class="highlight">ประธานเอกพจน์ (He, She, It, ชื่อคน 1 คน):</span> กริยา <span class="highlight">ต้องเติม s หรือ es</span><br>
+                <i>ตัวอย่าง:</i> He <u style="color:red;">loves</u> dogs. / She <u style="color:red;">goes</u> to school.</li>
+                <li><span class="highlight">ประธานพหูพจน์ (I, You, We, They, หลายคน):</span> กริยา <span class="highlight">ร่างเดิม ไม่ต้องเติมอะไรเลย</span><br>
+                <i>ตัวอย่าง:</i> They <u style="color:blue;">play</u> tennis. / I <u style="color:blue;">study</u> English.</li>
+            </ul>
+            
+            <p><b>กฎการเติม s / es ที่คำกริยา:</b></p>
+            <ol>
+                <li>กริยาทั่วไป เติม <b>s</b> ได้เลย (cook -> cooks, run -> runs)</li>
+                <li>กริยาที่ลงท้ายด้วย <b>s, ss, sh, ch, x, o</b> ให้เติม <b>es</b> (watch -> watches, go -> goes, wash -> washes)</li>
+                <li>กริยาที่ลงท้ายด้วย <b>y</b> และหน้า y เป็นพยัญชนะ ให้เปลี่ยน y เป็น i แล้วเติม <b>es</b> (study -> studies, fly -> flies)</li>
+                <li>แต่ถ้าหน้า y เป็นสระ (a, e, i, o, u) ให้เติม <b>s</b> ได้เลย (play -> plays, stay -> stays)</li>
+            </ol>
+        </div>
+
+        <h3>3. ประโยคปฏิเสธ (-) และ คำถาม (?) ใน Present Simple</h3>
+        <div class="table-responsive">
+            <table>
+                <tr>
+                    <th>ประธาน</th>
+                    <th>ประโยคปฏิเสธ (-)</th>
+                    <th>ประโยคคำถาม (?)</th>
+                </tr>
+                <tr>
+                    <td><b>He, She, It</b><br>(เอกพจน์)</td>
+                    <td>ใช้ <b>doesn't</b> + กริยาช่อง 1 (ตัด s/es ทิ้ง!)<br><i>She <span class="highlight">doesn't love</span> dogs.</i></td>
+                    <td>ใช้ <b>Does</b> วางหน้าประโยค<br><i><span class="highlight">Does</span> she <span class="highlight">love</span> dogs?</i></td>
+                </tr>
+                <tr>
+                    <td><b>I, You, We, They</b><br>(พหูพจน์)</td>
+                    <td>ใช้ <b>don't</b> + กริยาช่อง 1<br><i>They <span class="highlight">don't play</span> tennis.</i></td>
+                    <td>ใช้ <b>Do</b> วางหน้าประโยค<br><i><span class="highlight">Do</span> they <span class="highlight">study</span> Chinese?</i></td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>4. Prepositions of Time (เวลา)</h3>
+        <div class="info-box">
+            <ul>
+                <li><b>at:</b> ใช้กับเวลาตามนาฬิกา (at 9 o'clock), คำเฉพาะ (at noon, at midnight, at night)</li>
+                <li><b>in:</b> ใช้กับช่วงเวลาของวัน (in the morning/afternoon/evening), เดือน (in May), ฤดู, ปี</li>
+                <li><b>on:</b> ใช้กับวันในสัปดาห์ (on Monday), วันที่ (on 27th March)</li>
+            </ul>
+        </div>
+
+        <h3>5. การใช้ Can / Can't (สามารถ / ไม่สามารถ)</h3>
+        <div class="info-box">
+            <p>บอกความสามารถ ตามด้วยคำกริยาช่อง 1 เสมอ (ไม่ต้องเติม s/es ให้วุ่นวาย ไม่ว่าประธานจะเป็นใคร)</p>
+            <ul>
+                <li><b>บอกเล่า:</b> Joseph <span class="highlight">can</span> play the guitar. (โจเซฟสามารถเล่นกีตาร์ได้)</li>
+                <li><b>ปฏิเสธ:</b> He <span class="highlight">can't</span> speak Italian. (เขาไม่สามารถพูดภาษาอิตาลีได้)</li>
+            </ul>
+            <p><b>Linkers (คำเชื่อม):</b><br>
+            - ใช้ <b>and (และ)</b> เพื่อเชื่อมสิ่งที่ไปในทิศทางเดียวกัน (เช่น He can dance and sing.)<br>
+            - ใช้ <b>but (แต่)</b> เพื่อเชื่อมสิ่งที่ขัดแย้งกัน (เช่น He can dance but he can't sing.)</p>
+        </div>
+    </div>
+
+    <div id="reading" class="tab-content">
+        <h2>📖 Reading Comprehension: The Simpsons</h2>
+        
+        <div class="passage-box">
+            <div class="img-container">
+                
+            </div>
+            <h3 style="margin-top:0; border:none; background:none; padding:0; color:#333;">The Simpsons</h3>
+            <p>'The Simpsons' is a very popular TV show all over the world. It is about a funny cartoon family from Springfield, USA.</p>
+            <p><b>Lisa Simpson</b> is 8 years old. She's short and she's got fair hair. She is very clever. She can sing and play the saxophone.</p>
+            <p><b>Bart Simpson</b> is 10 years old. He is naughty and noisy. He likes comic books and skateboarding. He has two sisters, Lisa and Maggie.</p>
+            <p><b>Maggie Simpson</b> is the baby of the family. She is quiet and friendly. She can't walk and she can't talk.</p>
+            <p><b>Homer Simpson</b> is the father. He is 39 years old, tall, and plump. He likes eating a lot.</p>
+            <p><b>Marge Simpson</b> is the mother. She is 38 years old. She is tall and slim, and her hair is blue! She is very patient and kind. She doesn't like aeroplanes.</p>
+        </div>
+
+        <div class="info-box">
+            <p><b>เรื่องย่อ (สรุปและแปลความหมาย):</b> The Simpsons เป็นรายการทีวีการ์ตูนที่โด่งดังมากทั่วโลก เป็นเรื่องราวของครอบครัวสุดฮาที่อาศัยอยู่ในเมือง Springfield ประเทศสหรัฐอเมริกา (USA)</p>
+            
+            <p><b>ทำความรู้จักตัวละคร (Character Profiles):</b></p>
+            <ul>
+                <li><b>👧 Lisa Simpson (ลูกสาวคนโต):</b> อายุ 8 ขวบ รูปร่างเตี้ยและมีผมสีอ่อน เธอ <span class="highlight">ฉลาดมาก (very clever)</span> สามารถร้องเพลงและเป่าแซกโซโฟนได้</li>
+                <li><b>👦 Bart Simpson (ลูกชายคนกลาง):</b> อายุ 10 ขวบ มีนิสัย <span class="highlight">ซุกซน (naughty) และเสียงดัง (noisy)</span> เขาชอบอ่านหนังสือการ์ตูนและเล่นสเกตบอร์ด (comic books and skateboarding) บาร์ตมีน้องสาว 2 คนคือลิซ่าและแม็กกี้</li>
+                <li><b>👶 Maggie Simpson (น้องเล็กสุด):</b> มีนิสัยเงียบๆ และเป็นมิตร เธอยัง <span class="highlight">เดินไม่ได้และพูดไม่ได้ (can't walk and can't talk)</span></li>
+                <li><b>👨 Homer Simpson (คุณพ่อ):</b> อายุ 39 ปี รูปร่างสูงและ <span class="highlight">ท้วม (tall and plump)</span> ชอบกินเยอะมากๆ ไม่ค่อยฉลาดแต่เป็นคนตลก</li>
+                <li><b>👩 Marge Simpson (คุณแม่):</b> อายุ 38 ปี รูปร่างสูงและผอมบาง จุดเด่นคือ <span class="highlight">เธอมีผมสีฟ้า! (hair is blue)</span> ทำอาหารเก่ง เป็นคน <span class="highlight">ใจเย็นและใจดี (patient and kind)</span> แต่เธอไม่ชอบเครื่องบิน</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="mockExam" class="tab-content">
+        <h2>📝 เมนูข้อสอบจำลอง (30 ข้อ)</h2>
+        <p style="color:red; font-weight:bold;">* กติกา: นักเรียนต้องคลิกเลือกคำตอบ 1 ข้อก่อน ถึงจะสามารถกดปุ่ม "ดูเฉลย" ได้นะคะ ตอบแล้วจะเปลี่ยนใจไม่ได้น้า ลองทำความเข้าใจดูค่ะ!</p>
+
+        <div class="quiz-container">
+            
+            <script>
+                const questions = [
+                    { q: "John's house has no houses next to it. It is a ________.", options: ["flat", "detached house", "terraced house", "cottage"], correct: 1, exp: "Detached house คือบ้านเดี่ยวที่ไม่มีบ้านหลังอื่นติดเลย" },
+                    { q: "Ann lives on the fourth floor of a ________.", options: ["block of flats", "detached house", "cottage", "villa"], correct: 0, exp: "Block of flats คือตึกอพาร์ทเมนท์หรือคอนโดที่มีหลายชั้น" },
+                    { q: "A small, beautiful house in the countryside is a ________.", options: ["terraced house", "skyscraper", "cottage", "block"], correct: 2, exp: "Cottage คือบ้านหลังเล็กๆ หรือกระท่อมในชนบท (countryside)" },
+                    { q: "10 Downing Street is a famous ________ house in London.", options: ["terraced", "flat", "detached", "semi-detached"], correct: 0, exp: "10 Downing Street เป็นบ้านแถว (terraced house)" },
+                    { q: "Jane's house is joined to another house on one side. It is a ________.", options: ["detached house", "semi-detached house", "flat", "cottage"], correct: 1, exp: "Semi-detached คือบ้านแฝดที่มีกำแพงติดกันเพียง 1 ด้าน" },
+                    { q: "You keep your clothes in the ________.", options: ["sink", "bookcase", "cooker", "wardrobe"], correct: 3, exp: "Wardrobe คือตู้เสื้อผ้า" },
+                    { q: "Which appliance is used for keeping food cold?", options: ["Cooker", "Fridge", "Washbasin", "Lamp"], correct: 1, exp: "Fridge คือตู้เย็น ใช้เก็บอาหารให้เย็น" },
+                    { q: "The number '12th' is written as ________.", options: ["twelveth", "twelfth", "twelth", "twelve"], correct: 1, exp: "ลำดับที่ 12 เขียนว่า twelfth (เปลี่ยน ve เป็น f แล้วเติม th)" },
+                    { q: "________ a garden at the back of the house?", options: ["Are there", "There are", "Is there", "There is"], correct: 2, exp: "a garden เป็นเอกพจน์ และเป็นประโยคคำถาม จึงใช้ Is there" },
+                    { q: "There ________ any books on the shelf.", options: ["isn't", "aren't", "is", "are"], correct: 1, exp: "ประโยคมี any (ใช้ในปฏิเสธ) และ books เป็นพหูพจน์ จึงใช้ aren't" },
+                    { q: "The lamp is ________ to the bed.", options: ["next", "behind", "under", "in front"], correct: 0, exp: "สำนวน 'ถัดจาก/ข้างๆ' คือ next to" },
+                    { q: "I have got ________ small bed in my room.", options: ["some", "any", "a", "an"], correct: 2, exp: "bed เป็นนามนับได้เอกพจน์ ขึ้นต้นด้วยพยัญชนะ จึงใช้ a" },
+                    { q: "Have we got ________ ice cream in the fridge?", options: ["a", "any", "some", "an"], correct: 1, exp: "ice cream นามนับไม่ได้ ในประโยคคำถามทั่วไปใช้ any" },
+                    { q: "There is ________ sugar in the bag.", options: ["any", "an", "a", "some"], correct: 3, exp: "sugar นามนับไม่ได้ ในประโยคบอกเล่าต้องใช้ some" },
+                    { q: "Marcus ________ his day with a big breakfast.", options: ["start", "starts", "starting", "to start"], correct: 1, exp: "ประธาน Marcus เอกพจน์ (คนเดียว) กริยา start ต้องเติม s" },
+                    { q: "My father ________ cars.", options: ["fix", "fixing", "fixed", "fixes"], correct: 3, exp: "My father เป็นเอกพจน์ กริยาลงท้ายด้วย x (fix) ต้องเติม es" },
+                    { q: "They ________ play tennis on Fridays.", options: ["don't", "doesn't", "isn't", "aren't"], correct: 0, exp: "ประธาน They เป็นพหูพจน์ ประโยคปฏิเสธใช้ don't" },
+                    { q: "Jane ________ go jogging.", options: ["don't", "isn't", "doesn't", "hasn't"], correct: 2, exp: "Jane เป็นประธานเอกพจน์ ประโยคปฏิเสธใช้ doesn't" },
+                    { q: "'________ she love dogs?' 'No, she doesn't.'", options: ["Do", "Does", "Is", "Has"], correct: 1, exp: "ประธาน she (เอกพจน์) ประโยคคำถามขึ้นต้นด้วย Does" },
+                    { q: "'________ you like coffee?' 'No, I don't.'", options: ["Are", "Is", "Does", "Do"], correct: 3, exp: "ประธาน you ประโยคคำถามขึ้นต้นด้วย Do" },
+                    { q: "My school starts ________ 8 o'clock.", options: ["at", "in", "on", "for"], correct: 0, exp: "เวลาตามนาฬิกา (8 o'clock) ใช้บุพบท at" },
+                    { q: "Lisa's birthday is ________ 27th March.", options: ["in", "at", "for", "on"], correct: 3, exp: "การระบุวันที่และเดือน (Dates) แบบเจาะจง ต้องใช้ on" },
+                    { q: "We have a holiday ________ December.", options: ["on", "in", "at", "by"], correct: 1, exp: "การบอกเฉพาะเดือน (Months) โดยไม่มีวันที่ จะใช้ in" },
+                    { q: "Lisa can ________ five languages.", options: ["speaks", "speaking", "to speak", "speak"], correct: 3, exp: "หลังคำว่า can กริยาจะต้องเป็นช่อง 1 ปกติ ไม่เติม s" },
+                    { q: "Maggie is a baby. She ________ walk or talk.", options: ["can", "can't", "cans", "isn't"], correct: 1, exp: "แม็กกี้ยากเป็นเด็กทารก จึง 'ไม่สามารถ' (can't) เดินหรือพูดได้" },
+                    { q: "Homer is funny, ________ he is not very clever.", options: ["and", "or", "because", "but"], correct: 3, exp: "เชื่อมประโยคที่ขัดแย้งกัน (ตลก 'แต่' ไม่ฉลาด) ใช้ but" },
+                    { q: "How old is Lisa Simpson?", options: ["8 years old", "10 years old", "38 years old", "39 years old"], correct: 0, exp: "Lisa Simpson อายุ 8 ขวบ" },
+                    { q: "What are Bart's favourite hobbies?", options: ["Singing and dancing", "Cooking and eating", "Comic books and skateboarding", "Playing the saxophone"], correct: 2, exp: "บาร์ตชอบ comic books and skateboarding" },
+                    { q: "What color is Marge's hair?", options: ["Yellow", "Blue", "Pink", "Fair"], correct: 1, exp: "คุณแม่ Marge มีผมสีฟ้า (Blue)" },
+                    { q: "What does Marge Simpson NOT like?", options: ["Cooking", "Aeroplanes", "Eating", "Skateboarding"], correct: 1, exp: "Marge ไม่ชอบเครื่องบิน (Aeroplanes)" }
+                ];
+
+                const letters = ["A", "B", "C", "D"];
+                let htmlContent = "";
+
+                questions.forEach((item, index) => {
+                    let qNum = index + 1;
+                    htmlContent += `
+                    <div class="question">
+                        <p class="q-text">${qNum}. ${item.q}</p>
+                        <div class="options">`;
+                    
+                    item.options.forEach((opt, optIndex) => {
+                        htmlContent += `
+                            <label>
+                                <input type="radio" name="q${qNum}" value="${optIndex}"> 
+                                <span>${letters[optIndex]}. ${opt}</span>
+                            </label>`;
+                    });
+
+                    htmlContent += `
+                        </div>
+                        <button class="btn-check" onclick="checkAnswer('q${qNum}', 'ans${qNum}', ${item.correct}, '${letters[item.correct]}. ${item.options[item.correct]}', '${item.exp}')">ดูเฉลย</button>
+                        <div id="ans${qNum}" class="answer-box"></div>
+                    </div>`;
+                });
+
+                document.write(htmlContent);
+            </script>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Tab switching logic
+    function openTab(tabName) {
+        var i, tabContent, tabButtons;
+        
+        tabContent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].style.display = "none";
+            tabContent[i].classList.remove("active");
+        }
+        
+        tabButtons = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+        
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        event.currentTarget.classList.add("active");
+    }
+
+    // Checking Answer with Validation
+    function checkAnswer(qName, ansId, correctIndex, correctText, explanation) {
+        var selected = document.querySelector('input[name="' + qName + '"]:checked');
+        
+        // Alert if user hasn't selected an option
+        if (!selected) {
+            alert("⚠️ นักเรียนต้องเลือกคำตอบก่อน 1 ข้อ ถึงจะดูเฉลยได้นะคะ ลองพยายามคิดดูก่อนน้า");
+            return;
+        }
+        
+        var userIndex = parseInt(selected.value);
+        var ansBox = document.getElementById(ansId);
+        
+        // Check if correct
+        if (userIndex === correctIndex) {
+            ansBox.className = "answer-box feedback-correct";
+            ansBox.innerHTML = `<b>🎉 เก่งมาก! ตอบถูกค่ะ</b><br><br><b>เฉลย:</b> ${correctText}<br><b>อธิบาย:</b> ${explanation}`;
+        } else {
+            ansBox.className = "answer-box feedback-incorrect";
+            ansBox.innerHTML = `<b>😅 ยังไม่ถูกน้า ลองใหม่ในข้อถัดไปนะคะ</b><br><br><b>เฉลยที่ถูกต้องคือ:</b> ${correctText}<br><b>อธิบาย:</b> ${explanation}`;
+        }
+
+        ansBox.style.display = "block";
+        ansBox.style.animation = "fadeIn 0.3s ease-in-out";
+
+        // Lock all radio buttons for this question so they can't change it
+        var radios = document.getElementsByName(qName);
+        for(var i = 0; i < radios.length; i++) {
+            radios[i].disabled = true;
+        }
+        
+        // Hide the Check button after clicking
+        event.target.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
